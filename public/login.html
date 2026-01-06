@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Username</label>
+      <input type="text" id="loginUsername" required />
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" required />
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="message" id="loginMessage"></div>
+    <div class="link">
+      New user? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMessage.textContent = "";
+
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        loginMessage.textContent = data.message;
+
+        if (data.success) {
+          loginMessage.style.color = "green";
+          setTimeout(() => {
+            window.location.href = "main.html";
+          }, 800);
+        } else {
+          loginMessage.style.color = "#dc2626";
+        }
+      } catch (err) {
+        loginMessage.textContent = "Error, try again.";
+      }
+    });
+  </script>
+</body>
+</html>
